@@ -1,0 +1,111 @@
+{
+  "schema_version": 2,
+  "status": "active",
+  "require_new_file_classification": true,
+  "files": [
+    {"path": ".chrono-harness/.gitignore", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [], "verification": {"role": "data", "roots": []}},
+    {"path": ".chrono-harness/FILEMAP.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".chrono-harness/USAGE.md", "owner": "host", "surface": "documentation", "cost": "unmeasured", "edges": [], "verification": {"role": "data", "roots": []}},
+    {"path": ".chrono-harness/check-installation.sh", "owner": "host-installation", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/host_adapters.rs", "operation": "verify.host-adapters"}]}},
+    {"path": ".chrono-harness/ci/bootstrap.sh", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/host_adapters.rs", "operation": "verify.host-adapters"}]}},
+    {"path": ".chrono-harness/ci/check-exact.py", "owner": "exact-check", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:exact-check"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/exact_inputs.rs", "operation": "verify.exact-inputs"}]}},
+    {"path": ".chrono-harness/ci/check.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".chrono-harness/ci/exact-requirements.txt", "owner": "exact-search", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:exact-check"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".chrono-harness/ci/exact_inputs.rs", "owner": "exact-check", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:exact-check"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/exact_inputs.rs", "operation": "verify.exact-inputs"}]}},
+    {"path": ".chrono-harness/ci/github.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".chrono-harness/ci/host_adapters.rs", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/host_adapters.rs", "operation": "verify.host-adapters"}]}},
+    {"path": ".chrono-harness/ci/lean_inputs.rs", "owner": "lean-check", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:lean-check"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/lean_inputs.rs", "operation": "verify.lean-inputs"}]}},
+    {"path": ".chrono-harness/ci/prepare-math.sh", "owner": "installer", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:lean-check"}, {"kind": "test-execution", "to": "test:exact-check"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/lean_inputs.rs", "operation": "verify.lean-inputs"}]}},
+    {"path": ".chrono-harness/config.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".chrono-harness/install-tools.sh", "owner": "installer", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/host_adapters.rs", "operation": "verify.host-adapters"}]}},
+    {"path": ".chrono-harness/judges.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".chrono-harness/pr.json", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".chrono-harness/projects.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".chrono-harness/rules.json", "owner": "host", "surface": "instruction-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".chrono-harness/template-answers.yml", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".chrono-harness/workflow.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".chrono-harness/worktree.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".config/mise/conf.d/.gitignore", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".config/mise/conf.d/chrono-harness.toml", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/host_adapters.rs", "operation": "verify.host-adapters"}]}},
+    {"path": ".config/mise/conf.d/math.toml", "owner": "installer", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:exact-check"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/exact_inputs.rs", "operation": "verify.exact-inputs"}]}},
+    {"path": ".config/mise/conf.d/selected-chrono-harness.toml", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/host_adapters.rs", "operation": "verify.host-adapters"}]}},
+    {"path": ".github/ISSUE_TEMPLATE/bug.yml", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [], "verification": {"role": "data", "roots": []}},
+    {"path": ".github/ISSUE_TEMPLATE/documentation.yml", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [], "verification": {"role": "data", "roots": []}},
+    {"path": ".github/ISSUE_TEMPLATE/enhancement.yml", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [], "verification": {"role": "data", "roots": []}},
+    {"path": ".github/ISSUE_TEMPLATE/question.yml", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [], "verification": {"role": "data", "roots": []}},
+    {"path": ".github/PULL_REQUEST_TEMPLATE.md", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [], "verification": {"role": "data", "roots": []}},
+    {"path": ".github/dependabot.yml", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [], "verification": {"role": "data", "roots": []}},
+    {"path": ".github/roadmap.cjs", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/host_adapters.rs", "operation": "verify.host-adapters"}]}},
+    {"path": ".github/workflows/dependabot-auto-merge.yml", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/host_adapters.rs", "operation": "verify.host-adapters"}]}},
+    {"path": ".github/workflows/harness-check.yml", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/host_adapters.rs", "operation": "verify.host-adapters"}]}},
+    {"path": ".github/workflows/issue-roadmap.yml", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/host_adapters.rs", "operation": "verify.host-adapters"}]}},
+    {"path": ".gitignore", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:lean-check"}], "verification": {"role": "data", "roots": []}},
+    {"path": "AGENTS.md", "owner": "host", "surface": "instruction-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "symlink": "CLAUDE.md", "verification": {"role": "data", "roots": []}},
+    {"path": "CLAUDE.md", "owner": "host", "surface": "instruction-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:host-installation"}], "verification": {"role": "data", "roots": []}},
+    {"path": "README.md", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [], "verification": {"role": "data", "roots": []}},
+    {"path": "docs/licenses/methodology-attribution.md", "owner": "host", "surface": "documentation", "cost": "unmeasured", "edges": [], "verification": {"role": "data", "roots": []}},
+    {"path": "docs/licenses/trureturing-Apache-2.0.txt", "owner": "host", "surface": "documentation", "cost": "unmeasured", "edges": [], "verification": {"role": "data", "roots": []}},
+    {"path": "lake-manifest.json", "owner": "lean-certificates", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:lean-check"}], "verification": {"role": "data", "roots": []}},
+    {"path": "lakefile.toml", "owner": "lean-certificates", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:lean-check"}], "verification": {"role": "data", "roots": []}},
+    {"path": "lean-toolchain", "owner": "lean-certificates", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:lean-check"}], "verification": {"role": "data", "roots": []}},
+    {"path": "lean/Certificate.lean", "owner": "lean-certificates", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:lean-check"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/lean_inputs.rs", "operation": "verify.lean-inputs"}]}},
+    {"path": "lean/CharacteristicTwo.lean", "owner": "lean-certificates", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:lean-check"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/lean_inputs.rs", "operation": "verify.lean-inputs"}]}},
+    {"path": "lean/Extension.lean", "owner": "lean-certificates", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:lean-check"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/lean_inputs.rs", "operation": "verify.lean-inputs"}]}},
+    {"path": "note/note.pdf", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [], "verification": {"role": "data", "roots": []}},
+    {"path": "note/note.tex", "owner": "publication", "surface": "documentation", "cost": "unmeasured", "edges": [], "verification": {"role": "data", "roots": []}},
+    {"path": "scripts/exact_results.json", "owner": "exact-search", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:exact-check"}], "verification": {"role": "data", "roots": []}},
+    {"path": "scripts/exact_search.py", "owner": "exact-search", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:exact-check"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/ci/exact_inputs.rs", "operation": "verify.exact-inputs"}]}}
+  ],
+  "project_edges": [],
+  "execution_plans": {
+    "test:host-installation": {
+      "operations": [
+        "verify.host-installation",
+        "verify.host-adapters"
+      ],
+      "timeout_seconds": 300,
+      "output_limit_bytes": 2097152
+    },
+    "test:lean-check": {
+      "operations": [
+        "verify.lean-inputs",
+        "check.lean-certificate",
+        "check.lean-characteristic-two",
+        "check.lean-extension"
+      ],
+      "timeout_seconds": 600,
+      "output_limit_bytes": 2097152
+    },
+    "test:exact-check": {
+      "operations": [
+        "verify.exact-inputs",
+        "test.exact-search"
+      ],
+      "timeout_seconds": 600,
+      "output_limit_bytes": 2097152
+    }
+  },
+  "cost_models": {
+    "unmeasured": {
+      "cpu_ms": null,
+      "wall_ms": null,
+      "peak_rss_bytes": null,
+      "io_bytes": null,
+      "basis": "unknown"
+    }
+  },
+  "test_costs": [
+    {
+      "test": "host-installation",
+      "cost": "unmeasured"
+    },
+    {
+      "test": "lean-check",
+      "cost": "unmeasured"
+    },
+    {
+      "test": "exact-check",
+      "cost": "unmeasured"
+    }
+  ]
+}

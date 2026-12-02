@@ -1,0 +1,6 @@
+[tools]
+"aqua:astral-sh/uv" = "0.10.12"
+
+[tasks.math-prepare]
+description = "Prepare pinned Lean imports and Python dependencies"
+run = "sh .chrono-harness/ci/prepare-math.sh"

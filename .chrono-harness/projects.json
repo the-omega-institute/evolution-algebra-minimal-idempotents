@@ -1,0 +1,209 @@
+{
+  "schema_version": 2,
+  "status": "active",
+  "owners": [
+    "host",
+    "installer",
+    "host-installation",
+    "exact-search",
+    "exact-check",
+    "lean-certificates",
+    "lean-check",
+    "publication"
+  ],
+  "projects": [],
+  "scripts": [
+    {
+      "id": "installer",
+      "language": "sh",
+      "path": ".chrono-harness/install-tools.sh",
+      "test_script": "host-installation",
+      "actions": {
+        "install": {
+          "operation": "install.host",
+          "tool": "mise",
+          "argv": [
+            "run",
+            "harness-setup"
+          ]
+        },
+        "prepare-math": {
+          "operation": "install.math-dependencies",
+          "tool": "mise",
+          "argv": [
+            "run",
+            "math-prepare"
+          ]
+        }
+      }
+    },
+    {
+      "id": "host-installation",
+      "language": "sh",
+      "path": ".chrono-harness/check-installation.sh",
+      "tests_for": "installer",
+      "actions": {
+        "execute": {
+          "operation": "verify.host-installation",
+          "tool": "sh",
+          "argv": [
+            ".chrono-harness/check-installation.sh"
+          ]
+        },
+        "verify-adapters": {
+          "operation": "verify.host-adapters",
+          "tool": "verus",
+          "argv": [
+            "--crate-type=lib",
+            "--no-cheating",
+            "--no-external-by-default",
+            "--num-threads",
+            "2",
+            "--output-json",
+            "--compile",
+            "--emit=link={operation_state}/verify.host-adapters.rlib,dep-info={operation_state}/verify.host-adapters.rlib.d",
+            ".chrono-harness/ci/host_adapters.rs",
+            "-o",
+            "{operation_state}/verify.host-adapters.rlib",
+            "-Zchecksum-hash-algorithm=sha256"
+          ],
+          "output_contract": {
+            "version": "0.2026.04.24.f8e1704",
+            "commit": "f8e17045c4ac17a02e566b8997070f2eecc255be"
+          }
+        }
+      }
+    },
+    {
+      "id": "exact-search",
+      "language": "python",
+      "path": "scripts/exact_search.py",
+      "test_script": "exact-check",
+      "actions": {
+        "run": {
+          "operation": "run.exact-search",
+          "tool": "uv",
+          "argv": [
+            "run",
+            "--offline",
+            "--no-project",
+            "--no-python-downloads",
+            "--with-requirements",
+            ".chrono-harness/ci/exact-requirements.txt",
+            "python",
+            "scripts/exact_search.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": "exact-check",
+      "language": "python",
+      "path": ".chrono-harness/ci/check-exact.py",
+      "tests_for": "exact-search",
+      "actions": {
+        "verify": {
+          "operation": "verify.exact-inputs",
+          "tool": "verus",
+          "argv": [
+            "--crate-type=lib",
+            "--no-cheating",
+            "--no-external-by-default",
+            "--num-threads",
+            "2",
+            "--output-json",
+            "--compile",
+            "--emit=link={operation_state}/verify.exact-inputs.rlib,dep-info={operation_state}/verify.exact-inputs.rlib.d",
+            ".chrono-harness/ci/exact_inputs.rs",
+            "-o",
+            "{operation_state}/verify.exact-inputs.rlib",
+            "-Zchecksum-hash-algorithm=sha256"
+          ],
+          "output_contract": {
+            "version": "0.2026.04.24.f8e1704",
+            "commit": "f8e17045c4ac17a02e566b8997070f2eecc255be"
+          }
+        },
+        "execute": {
+          "operation": "test.exact-search",
+          "tool": "uv",
+          "argv": [
+            "run",
+            "--offline",
+            "--no-project",
+            "--no-python-downloads",
+            "--with-requirements",
+            ".chrono-harness/ci/exact-requirements.txt",
+            "python",
+            ".chrono-harness/ci/check-exact.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": "lean-certificates",
+      "language": "lean",
+      "path": "lean/Certificate.lean",
+      "test_script": "lean-check",
+      "actions": {
+        "certificate": {
+          "operation": "check.lean-certificate",
+          "tool": "lake",
+          "argv": [
+            "env",
+            "lean",
+            "lean/Certificate.lean"
+          ]
+        },
+        "characteristic-two": {
+          "operation": "check.lean-characteristic-two",
+          "tool": "lake",
+          "argv": [
+            "env",
+            "lean",
+            "lean/CharacteristicTwo.lean"
+          ]
+        }
+      }
+    },
+    {
+      "id": "lean-check",
+      "language": "lean",
+      "path": "lean/Extension.lean",
+      "tests_for": "lean-certificates",
+      "actions": {
+        "verify": {
+          "operation": "verify.lean-inputs",
+          "tool": "verus",
+          "argv": [
+            "--crate-type=lib",
+            "--no-cheating",
+            "--no-external-by-default",
+            "--num-threads",
+            "2",
+            "--output-json",
+            "--compile",
+            "--emit=link={operation_state}/verify.lean-inputs.rlib,dep-info={operation_state}/verify.lean-inputs.rlib.d",
+            ".chrono-harness/ci/lean_inputs.rs",
+            "-o",
+            "{operation_state}/verify.lean-inputs.rlib",
+            "-Zchecksum-hash-algorithm=sha256"
+          ],
+          "output_contract": {
+            "version": "0.2026.04.24.f8e1704",
+            "commit": "f8e17045c4ac17a02e566b8997070f2eecc255be"
+          }
+        },
+        "execute": {
+          "operation": "check.lean-extension",
+          "tool": "lake",
+          "argv": [
+            "env",
+            "lean",
+            "lean/Extension.lean"
+          ]
+        }
+      }
+    }
+  ]
+}
